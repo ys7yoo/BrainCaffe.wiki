@@ -19,3 +19,7 @@ https://spl-nvlabs.qwiklab.com/focuses/223
 http://www.deeplearningbook.org
 이건 어려울 수 있으니 방학에 집중 스터디
 (추후 인공지능 교과목 개설 추진)
+
+
+프로그래밍 자료
+ 1. Caffe tutorial: http://caffe.berkeleyvision.org/tutorial/
