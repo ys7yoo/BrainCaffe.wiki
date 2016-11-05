@@ -11,9 +11,6 @@ https://www.udacity.com/course/deep-learning--ud730
 => 쉽게 설명이 잘 되어 있는 자료. 강력 추천. 
      이것을 등록하여 꾸준히 듣고 공부하며, 일주일에 한 번 모여서 질의응답하는 형식으로 추진
 
-https://spl-nvlabs.qwiklab.com/focuses/223
-실제 프로그래밍도 해볼 수 있는 좋은 자료
-
 2. 참고자료
 더 체계적인 학습을 위해서는 이 교과서 읽는 것도 추천
 http://www.deeplearningbook.org
@@ -23,3 +20,5 @@ http://www.deeplearningbook.org
 
 프로그래밍 자료
  1. Caffe tutorial: http://caffe.berkeleyvision.org/tutorial/
+ 2. https://spl-nvlabs.qwiklab.com/focuses/223
+실제 프로그래밍도 해볼 수 있는 좋은 자료
