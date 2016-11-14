@@ -23,7 +23,6 @@ Caffe는 Deep Learning Framework로 이 입문서는 deep learning의 원리, �
 
 ## 심층학습 (Deeper Learning)
 우리가 다루는 튜토리얼을 수행하는 심층학습에 대해 도움되는 온라인에 공개된 참고사항이 있다. 
-https://sites.google.com/site/deeplearningcvpr2014/
 이러한 것은 입문사항과 발전된 요소, 배경지식과 역사 그리고 최신의 진보기술을 다룬다.
 CVPR’14로부터 [시각에 대한 심층학습(Deep Learning)에 대한 튜토리얼](https://sites.google.com/site/deeplearningcvpr2014/)은 연구자들에게 좋은 동반 입문서이다. 
 Caffe 튜토리얼로부터 실제 기반과 프레임워크를 알게된다면, CVPR’14 tutorial에서 향상된 연구방향과 
@@ -32,5 +31,4 @@ Caffe 튜토리얼로부터 실제 기반과 프레임워크를 알게된다면,
 실제로 신경망과 ‘backpropagation’이 작동하는 방법을 다루는 챕터들이 이러한 분야가 처음이라면 도움이 될 것이다.
 이러한 최근 학문적 튜토리얼은 기계학습과 영상분야의 연구자들을 위한 심층학습에 대해 언급한다.
 코드와 회로상에서 신경망에 대한 해석으로, Andrej Karpathy (Stanford)에 의해 작성된 
-"프로그래머의 전망으로부터 이해하는 신경망들"를 확인해라.
-http://karpathy.github.io/neuralnets/
+[프로그래머의 전망으로부터 이해하는 신경망들](http://karpathy.github.io/neuralnets/)를 확인해라.
