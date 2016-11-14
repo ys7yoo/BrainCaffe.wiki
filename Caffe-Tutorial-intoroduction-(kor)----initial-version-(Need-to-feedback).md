@@ -1,10 +1,10 @@
-CAFFE 입문서 역본
+# CAFFE 입문서 역본
 
 Caffe는 Deep Learning Framework로 이 입문서는 deep learning의 원리, 구성 그리고 사용법에 대해 설명한다. 
 이것은 실용적인 가이드이자 framework 입문서이지만, deep learning의 전체 역사와 맥락 그리고 
 한계에 대해서는 다루지 않는다. 이 입문서는 가능한 설명을 주며 기계학습의 배경지식과 신경망이 도움이 될 것이다.
 
-＃원리
+## 원리
 한 챕터마다, caffe를 다음과 같이 설명할 것이다.
 표현 : 모델과 최적화는 코드를 대신해서 평문 개요로서 정의된다.
 속도 : 산업과 연구분야 쪽에서 수많은 데이터와 최신의 모델에 있어 속도는 중요하다.
@@ -21,7 +21,7 @@ Caffe는 Deep Learning Framework로 이 입문서는 deep learning의 원리, �
 6.	Data : 모델 인풋에 대하여 어떻게 caffe화를 할 것인가
 7.	Caffeinated Convolution : 어떻게 카페가 컨볼루션을 계산할까 (좀 더 자세한 사항)
 
-#심층학습 (Deeper Learning)
+## 심층학습 (Deeper Learning)
 우리가 다루는 튜토리얼을 수행하는 심층학습에 대해 도움되는 온라인에 공개된 참고사항이 있다. 
 https://sites.google.com/site/deeplearningcvpr2014/
 이러한 것은 입문사항과 발전된 요소, 배결지식과 역사 그리고 최신의 진보기술을 다룬다.
