@@ -13,7 +13,7 @@ Caffe는 Deep Learning Framework로 이 입문서는 deep learning의 원리, �
 공동성 : 학문적 연구, 초기 프로토타입 그리고 산업분야의 응용품들 모두가 합동 연구회와 BSD-2프로젝트의 분야로 강하게 공유하고 있다.
 이러한 원리들이 프로젝트를 이끌어 간다.
 그리고 다음과 같은 항목을 이 입문서에서 알려주고자 한다.
-1.	[[Nets, layers, Bolbs][https://github.com/ys7yoo/BrainCaffe/wiki/Caffe-Tutorial---blobs,-Layers,-and-Nets-(kor)---%5BNot-Finished%5D]] : ‘Caffe’ 모델의 분석
+1.	[[https://github.com/ys7yoo/BrainCaffe/wiki/Caffe-Tutorial---blobs,-Layers,-and-Nets-(kor)---%5BNot-Finished%5D][Nets, layers, Bolbs]] : ‘Caffe’ 모델의 분석
 2.	Forward / Backward : 계층화로 구성된 모델의 필수적인 컴퓨테이션
 3.	Loss : 학습되어야할 업무를 손실로 정의한다.
 4.	Layer Catalogue : 레이어가 모델링과 컴퓨테이션의 기본단위로서 ‘caffe’ 카탈로그는 최신모델에 대한 레이어를 포함한다.
