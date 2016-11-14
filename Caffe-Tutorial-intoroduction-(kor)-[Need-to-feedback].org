@@ -1,4 +1,4 @@
-# CAFFE 입문서 [(Caffe Tutorial)](http://caffe.berkeleyvision.org/tutorial/)
+* CAFFE 입문서 [(Caffe Tutorial)](http://caffe.berkeleyvision.org/tutorial/)
 
 Caffe는 Deep Learning Framework로 이 입문서는 deep learning의 원리, 구성 그리고 사용법에 대해 설명한다. 
 이것은 실용적인 가이드이자 framework 입문서이지만, deep learning의 전체 역사와 맥락 그리고 
