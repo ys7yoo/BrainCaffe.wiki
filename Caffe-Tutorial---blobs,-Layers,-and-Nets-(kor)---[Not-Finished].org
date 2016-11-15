@@ -21,13 +21,13 @@ Blob는 필요한만큼 CPU 호스트부터 GPU 장치까지 동일화에 의해
 이렇게 코딩을 하는 이유는 blob는 데이터 전송을 최소화하고 디테일을 동일화하는 과정을 숨기기위해 CPU와 GPU사에이 값을 동일화하는 “SyncedMem” class를 사용한다. 항상 당신이 값을 바뀌지 않길 원한다면 const를 호출하고, 절대 자신의 객체의 포인터를 저장하지 마라. 매시간 당신이 blob를 만들 때마다, “SyncedMem”이 언제 데이터를 복사할지 찾아낼 필요가 있기 때문에 포인터를 가지는 함수를 필요로한다.
 실제로 GPU가 존재할 때, 디스크부터 CPU코드의 코드까지 데이터를 불러오면서 GPU 계산을 하는 장치 커널을 부러오고 그리고 고단계의 수행을 하는동안 저단계의 사항을 무시하면서 다음 계층으로 blob를 전송한다. 모든계층이 GPU수행능력을 가지고 있는 한, 모든 중속도 데이터(intermediate Data)와 그래디언트는 GPU에 남을 것이다.
 만약 blob가 데이터를 복사해올 때, 확인하기를 원한다면 설명되어있는 예제를 다음과 같이 제시한다.
-** Layer computation and connections
+** 2.Layer computation and connections
 계층은 계산의 기초단위와 모델이 필수적인데 계층은 필터들과 pool로 둘둘말려있으며, 내부 생산을 가지며, Rectified linear와 시그모이드, 그리고 다른 elementwise tramformation같은 비선형성을 적용하고, 일반화하며 데이터를 불러오고, 그리고 softmax나 hinge같은 손실을 계산한다.
 모든 실행들은 계층 목록을 보아라. 대부분의 형태들은 최신 심층학습 테스크가 거기에 필요 한다. 
- 
+[[http://caffe.berkeleyvision.org/tutorial/fig/layer.jpg]]
 위와 같은 계층은 bottom연결을 통하여 입력을 받고, top연결을 통한 출력을 만들어 낸다
 각각의 계층타입은 은 3가지의 중대한 연산으로 구성된다 : setup, forward, backward
-1.	Setup : 모델 초기화와 동시에 계층과 계층간 연결을 초기화한다.
-2.	Forward : bottom으로부터 받은 입력을 계산하여 top으로 출력을 보낸다.
-3.	Backward : top 그래디언트 w.r.t.를 출력 그래디언트 w.r.t를 인풋으로 계산하여 bottom으로 전송한다. 파라미터로 구성된 계층은 그 파라미터로 wrt를 계산하여 이를 내부에 저장한다.
-좀 더 자세하게 Forward와 Backward 기능은 하나는 CPU에서, 하나는 GPU에서 계산을 할 것이다. 만약 GPU 버전를 수행할 수 없다면, 계층이 백업 옵션으로 cPU기능으로 줄어들 것이다. 이것은 
+	Setup : 모델 초기화와 동시에 계층과 계층간 연결을 초기화한다.
+	Forward : bottom으로부터 받은 입력을 계산하여 top으로 출력을 보낸다.
+	Backward : top 그래디언트 w.r.t.를 출력 그래디언트 w.r.t를 인풋으로 계산하여 bottom으로 전송한다. 파라미터로 구성된 계층은 그 파라미터로 w.r.t.를 계산하여 이를 내부에 저장한다.
+좀 더 자세하게 Forward와 Backward 기능은 하나는 CPU에서, 하나는 GPU에서 계산을 할 것이다. 만약 GPU 버전를 수행할 수 없다면, 계층이 백업 옵션으로 CPU기능으로 줄어들 것이다. 이것은 
