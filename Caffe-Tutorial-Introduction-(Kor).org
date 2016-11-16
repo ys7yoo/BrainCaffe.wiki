@@ -7,7 +7,7 @@ Caffe는 Deep Learning Framework로 이 입문서는 deep learning의 원리, �
 ** 원리
 한 챕터마다, caffe를 다음과 같이 설명할 것이다.
 
-1.표현 : 모델과 최적화는 코드를 대신해서 평문 개요로서 정의된다.\n
+1.표현 : 모델과 최적화는 코드를 대신해서 평문 개요로서 선언된다.
 2.속도 : 산업과 연구분야 쪽에서 수많은 데이터와 최신의 모델에 있어 속도는 중요하다.	
 3.모듈성 : 새로운 업무와 환경은 유연성과 확장성을 요구한다.	
 4.공개성 : 과학적이고 응용된 진전은 공동의 코드, 참조 모델들과 재생산성을 요구한다.	
@@ -15,16 +15,16 @@ Caffe는 Deep Learning Framework로 이 입문서는 deep learning의 원리, �
 	이러한 원리들이 프로젝트를 이끌어 간다.	
 
 그리고 다음과 같은 항목을 이 입문서에서 알려주고자 한다.
-1.	[[https://github.com/ys7yoo/BrainCaffe/wiki/Caffe-Tutorial---blobs,-Layers,-and-Nets-(kor)---%5BNot-Finished%5D][Nets, layers, Bolbs]] : ‘Caffe’ 모델의 분석
+1.	[[https://github.com/ys7yoo/BrainCaffe/wiki/Caffe-Tutorial---blobs,-Layers,-and-Nets-(kor)---%5BNeed-to-Feedback%5D][Nets, layers, Bolbs]] : ‘Caffe’ 모델의 분석
 2.	Forward / Backward : 계층화로 구성된 모델의 필수적인 컴퓨테이션
 3.	Loss : 학습되어야할 업무를 손실로 정의한다.
-4.	Layer Catalogue : 레이어가 모델링과 컴퓨테이션의 기본단위로서 ‘caffe’ 카탈로그는 최신모델에 대한 레이어를 포함한다.
+4.	Layer Catalogue : 계층이 모델링과 컴퓨테이션의 기본단위로서 ‘caffe’ 카탈로그는 최신모델에 대한 계층을 포함한다.
 5.	Interfaces : 명령 라인, Python, Matlab Caffe를 사용한다.
-6.	Data : 모델 인풋에 대하여 어떻게 caffe화를 할 것인가
-7.	Caffeinated Convolution : 어떻게 카페가 컨볼루션을 계산할까 (좀 더 자세한 사항)
+6.	Data : 모델 입력에 대하여 어떻게 caffe화를 할 것인가
+7.	Caffeinated Convolution : 어떻게 카페가 컨볼루션을 계산할까 (심화내용)
 
 ** 심층학습 (Deeper Learning)
-우리가 다루는 튜토리얼을 수행하는 심층학습에 대해 도움되는 온라인에 공개된 참고사항이 있다. 
+우리가 다루는 튜토리얼을 수행하는 심층학습에 대하여 도움이 되는 온라인에 공개된 참고사항이 있다. 
 이러한 것은 입문사항과 발전된 요소, 배경지식과 역사 그리고 최신의 진보기술을 다룬다.
 CVPR’14로부터 [[https://sites.google.com/site/deeplearningcvpr2014/][시각에 대한 심층학습(Deep Learning)에 대한 튜토리얼]]은 연구자들에게 좋은 동반 입문서이다. 
 Caffe 튜토리얼로부터 실제 기반과 프레임워크를 알게된다면, CVPR’14 tutorial에서 향상된 연구방향과 
