@@ -1,0 +1,2 @@
+* Forward and Backward
+Forward와 backward 과정들은 망의 필수적인 연산이다.
