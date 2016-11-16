@@ -30,4 +30,82 @@ Blob는 필요한만큼 CPU 호스트부터 GPU 장치까지 동일화에 의해
 	Setup : 모델 초기화와 동시에 계층과 계층간 연결을 초기화한다.
 	Forward : bottom으로부터 받은 입력을 계산하여 top으로 출력을 보낸다.
 	Backward : top 그래디언트 w.r.t.를 출력 그래디언트 w.r.t를 인풋으로 계산하여 bottom으로 전송한다. 파라미터로 구성된 계층은 그 파라미터로 w.r.t.를 계산하여 이를 내부에 저장한다.
-좀 더 자세하게 Forward와 Backward 기능은 하나는 CPU에서, 하나는 GPU에서 계산을 할 것이다. 만약 GPU 버전를 수행할 수 없다면, 계층이 백업 옵션으로 CPU기능으로 줄어들 것이다. 이것은 
+좀 더 자세하게 Forward와 Backward 기능은 하나는 CPU에서, 하나는 GPU에서 계산을 할 것이다. 만약 GPU 버전를 수행할 수 없다면, 계층이 백업 옵션으로 CPU기능으로 줄어들 것이다. 비록 추가적인 데이터 전송 비용이 발생하더라도 빠른 실험을 원한다면  이 방법이 유용할 수도 있다.(입력이 GPU부터 CPU까지 복사할 것이고, 아웃풋이 역으로 CPU에서 GPU까지 복사할 것이다.)
+계층들은 전체 네트워크의 실행에 있어 두가지 중대한 임무이 있는데, 입력을 받아 출력을 생성하는 forward pass와, 출력에 대한 그래디언트를 받아 파라미터에대한 그래디언트를 계산하고, 입력을 계산해내 초기 계층으로 back-propagated 하는 것이다. 이러한 과정들은 각각 계층의 forward와 backward의 구조이다.
+관행적 계층들을 개발하는 것은 코드의 모듈성과 네트워크의 구조적 특성에 의해 최소의 노력이 요구된다. 계층에 대한 setup, forward, backward를 정의하라. 그 다음은 망에서의 내용에 대해서 언급할 것이다.
+** Net Definition And Operation
+망은 부분적으로 함수와 구성과 자동 차별화에 의한 함수의 그래디언트를 정의한다. 모든 계층에서 출력의 구성은 주어진 업무를 하는 함수를 계산하고, 모든 계층에서  backward 구성은 순실에서부터 업무를 배우는 것 까지의 그래디언트를 계산한다. Caffe 모델들은 종단 기계학습 엔진이다.
+망은 Computation graph( Direct Acyclic graph (DAG)를 사용한다. )로 연결된 계층들의 집합이다. Caffe는 forward와 backward 과정의 정확도를 확실히 하기위해 모든 부기를 기록한다. 전형적인 망은 디스크에서 부르는 데이터 계층으로 시작해서 분류화나 복구 같은 업무에 대한 오브젝티브를 계산하는 손실 계층으로 마친다.
+망은 계층의 집은으로써 선언되며 평서문 모델링 언어에서 그들의 연결이 선언된다. 간단히 logistic regression classifier는 다음과 같이 정의 된다.
+
+name: "LogReg"
+layer {
+  name: "mnist"
+  type: "Data"
+  top: "data"
+  top: "label"
+  data_param {
+    source: "input_leveldb"
+    batch_size: 64
+  }
+}
+layer {
+  name: "ip"
+  type: "InnerProduct"
+  bottom: "data"
+  top: "ip"
+  inner_product_param {
+    num_output: 2
+  }
+}
+layer {
+  name: "loss"
+  type: "SoftmaxWithLoss"
+  bottom: "ip"
+  bottom: "label"
+  top: "loss"
+}
+
+모델 초기화는 “Net :: Init()”로 다루어 진다. 초기화는 주로 두가지 역할을 한다. 계층들의 “SetUp()” 기능을 호출하며, 계층들과 blobs를 생성함에 의해 전체 DAG 발판을 마련한다. (C++ Geeks에서는 망은 생존시간동안 계층과 bolb의 소유권을 유지한다.) 또한 다른 것들의 집단에 대하여 부기를 적는데 이를 테면 전체 네트워크의 설계구조의 정확도를 유효하게 하는것과 같은 것들을 기록해둔다. 또, 초기화하는동안, 망은 다음과 같은 INFO에 로깅함으로써 초기화를 설명한다. 
+
+I0902 22:52:17.931977 2079114000 net.cpp:39] Initializing net from parameters:
+name: "LogReg"
+[...model prototxt printout...]
+# construct the network layer-by-layer
+I0902 22:52:17.932152 2079114000 net.cpp:67] Creating Layer mnist
+I0902 22:52:17.932165 2079114000 net.cpp:356] mnist -> data
+I0902 22:52:17.932188 2079114000 net.cpp:356] mnist -> label
+I0902 22:52:17.932200 2079114000 net.cpp:96] Setting up mnist
+I0902 22:52:17.935807 2079114000 data_layer.cpp:135] Opening leveldb input_leveldb
+I0902 22:52:17.937155 2079114000 data_layer.cpp:195] output data size: 64,1,28,28
+I0902 22:52:17.938570 2079114000 net.cpp:103] Top shape: 64 1 28 28 (50176)
+I0902 22:52:17.938593 2079114000 net.cpp:103] Top shape: 64 (64)
+I0902 22:52:17.938611 2079114000 net.cpp:67] Creating Layer ip
+I0902 22:52:17.938617 2079114000 net.cpp:394] ip <- data
+I0902 22:52:17.939177 2079114000 net.cpp:356] ip -> ip
+I0902 22:52:17.939196 2079114000 net.cpp:96] Setting up ip
+I0902 22:52:17.940289 2079114000 net.cpp:103] Top shape: 64 2 (128)
+I0902 22:52:17.941270 2079114000 net.cpp:67] Creating Layer loss
+I0902 22:52:17.941305 2079114000 net.cpp:394] loss <- ip
+I0902 22:52:17.941314 2079114000 net.cpp:394] loss <- label
+I0902 22:52:17.941323 2079114000 net.cpp:356] loss -> loss
+# set up the loss and configure the backward pass
+I0902 22:52:17.941328 2079114000 net.cpp:96] Setting up loss
+I0902 22:52:17.941328 2079114000 net.cpp:103] Top shape: (1)
+I0902 22:52:17.941329 2079114000 net.cpp:109]     with loss weight 1
+I0902 22:52:17.941779 2079114000 net.cpp:170] loss needs backward computation.
+I0902 22:52:17.941787 2079114000 net.cpp:170] ip needs backward computation.
+I0902 22:52:17.941794 2079114000 net.cpp:172] mnist does not need backward computation.
+# determine outputs
+I0902 22:52:17.941800 2079114000 net.cpp:208] This network produces output loss
+# finish initialization and report memory usage
+I0902 22:52:17.941810 2079114000 net.cpp:467] Collecting Learning Rate and Weight Decay.
+I0902 22:52:17.941818 2079114000 net.cpp:219] Network initialization done.
+I0902 22:52:17.941824 2079114000 net.cpp:220] Memory required for data: 201476
+
+네트워크의 구조는 단말기에 상관없이 소프트웨어 프로그램이나 시스템을 사용 가능하다. 앞에서 우리가 설명했던 것을 돌이켜 보면, bolb와 계층은 모델 선언으로부터 은닉되어 수행하는 사항들이라고 하였다. 구조를 만든 후에, 네트워크는 “Caffe::mode()”에서와 정의되고 “Caffe::set_mode()”에서 설정된 단일 스위치를 설정함에 의해서 CPU나 GPU상에서 작동한다. 계층들은 동일한 결과를 만들어내는 CPU와 GPU틀에 상응하는 것에 딸려있다. (수많은 에러가 등장하지만 이를 막는 테스트도 함께한다.) CPU/GPU 스위치는 매끄럽고 모델 선언에 대해 독립적이다. 이것은 연구나 배치 같은 들을 위하여 모델과 수행을 나누는 최상의 방법이다.
+*** Model Format
+Binary protocol buffer (binaryproto) Caffemodel files로써 학습된 모델을 급수화 하는 동안 모델은 Plaintext Protocol Buffer Schema (prototxt)로 선언된다.
+Model 형태는 “caffe proto” 안의 protobuf schema에 의해 정의된다. 소스파일은 대부분 설명이 없기 때문에 확인하는 것이 좋다.
+Caffe는 다음과 같은 강점을 위해 Google Protocol Buffer를 사용한다. Minimal-size binary strings (급수화 할때, - Serialized), Efficient Serialization, 아주 확실한 C++과 Pythion, 다양한 언어에서 효율적인 인터페이스 수행  그리고 이진수 버전과 사람이 읽을 수 있는 글 형태.
+이러한 모든 것들은 Caffe에서 모델링에대한 확장성과 유연성에 기여한다. 
