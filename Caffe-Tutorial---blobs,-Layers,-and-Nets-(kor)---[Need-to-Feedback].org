@@ -33,11 +33,11 @@ Blob는 필요한만큼 CPU 호스트부터 GPU 장치까지 동일화에 의해
 좀 더 자세하게 Forward와 Backward 기능은 하나는 CPU에서, 하나는 GPU에서 계산을 할 것이다. 만약 GPU 버전를 수행할 수 없다면, 계층이 백업 옵션으로 CPU기능으로 줄어들 것이다. 비록 추가적인 데이터 전송 비용이 발생하더라도 빠른 실험을 원한다면  이 방법이 유용할 수도 있다.(입력이 GPU부터 CPU까지 복사할 것이고, 아웃풋이 역으로 CPU에서 GPU까지 복사할 것이다.)
 계층들은 전체 네트워크의 실행에 있어 두가지 중대한 임무이 있는데, 입력을 받아 출력을 생성하는 forward pass와, 출력에 대한 그래디언트를 받아 파라미터에대한 그래디언트를 계산하고, 입력을 계산해내 초기 계층으로 back-propagated 하는 것이다. 이러한 과정들은 각각 계층의 forward와 backward의 구조이다.
 관행적 계층들을 개발하는 것은 코드의 모듈성과 네트워크의 구조적 특성에 의해 최소의 노력이 요구된다. 계층에 대한 setup, forward, backward를 정의하라. 그 다음은 망에서의 내용에 대해서 언급할 것이다.
-** Net Definition And Operation
+** 3.Net Definition And Operation
 망은 부분적으로 함수와 구성과 자동 차별화에 의한 함수의 그래디언트를 정의한다. 모든 계층에서 출력의 구성은 주어진 업무를 하는 함수를 계산하고, 모든 계층에서  backward 구성은 순실에서부터 업무를 배우는 것 까지의 그래디언트를 계산한다. Caffe 모델들은 종단 기계학습 엔진이다.
 망은 Computation graph( Direct Acyclic graph (DAG)를 사용한다. )로 연결된 계층들의 집합이다. Caffe는 forward와 backward 과정의 정확도를 확실히 하기위해 모든 부기를 기록한다. 전형적인 망은 디스크에서 부르는 데이터 계층으로 시작해서 분류화나 복구 같은 업무에 대한 오브젝티브를 계산하는 손실 계층으로 마친다.
 망은 계층의 집은으로써 선언되며 평서문 모델링 언어에서 그들의 연결이 선언된다. 간단히 logistic regression classifier는 다음과 같이 정의 된다.
-
+[[http://caffe.berkeleyvision.org/tutorial/fig/logreg.jpg]]
 name: "LogReg"
 layer {
   name: "mnist"
