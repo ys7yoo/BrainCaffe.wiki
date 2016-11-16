@@ -106,6 +106,6 @@ I0902 22:52:17.941824 2079114000 net.cpp:220] Memory required for data: 201476
 네트워크의 구조는 단말기에 상관없이 소프트웨어 프로그램이나 시스템을 사용 가능하다. 앞에서 우리가 설명했던 것을 돌이켜 보면, bolb와 계층은 모델 선언으로부터 은닉되어 수행하는 사항들이라고 하였다. 구조를 만든 후에, 네트워크는 “Caffe::mode()”에서와 정의되고 “Caffe::set_mode()”에서 설정된 단일 스위치를 설정함에 의해서 CPU나 GPU상에서 작동한다. 계층들은 동일한 결과를 만들어내는 CPU와 GPU틀에 상응하는 것에 딸려있다. (수많은 에러가 등장하지만 이를 막는 테스트도 함께한다.) CPU/GPU 스위치는 매끄럽고 모델 선언에 대해 독립적이다. 이것은 연구나 배치 같은 들을 위하여 모델과 수행을 나누는 최상의 방법이다.
 *** Model Format
 Binary protocol buffer (binaryproto) Caffemodel files로써 학습된 모델을 급수화 하는 동안 모델은 Plaintext Protocol Buffer Schema (prototxt)로 선언된다.
-Model 형태는 “caffe proto” 안의 protobuf schema에 의해 정의된다. 소스파일은 대부분 설명이 없기 때문에 확인하는 것이 좋다.
-Caffe는 다음과 같은 강점을 위해 Google Protocol Buffer를 사용한다. Minimal-size binary strings (급수화 할때, - Serialized), Efficient Serialization, 아주 확실한 C++과 Pythion, 다양한 언어에서 효율적인 인터페이스 수행  그리고 이진수 버전과 사람이 읽을 수 있는 글 형태.
+Model 형태는 [[https://github.com/BVLC/caffe/blob/master/src/caffe/proto/caffe.proto][caffe.proto]] 안의 protobuf schema에 의해 정의된다. 소스파일은 대부분 설명이 없기 때문에 확인하는 것이 좋다.
+Caffe는 다음과 같은 강점을 위해 [[https://github.com/google/protobuf][Google Protocol Buffer]]를 사용한다. Minimal-size binary strings (급수화 할때, - Serialized), Efficient Serialization, 아주 확실한 C++과 Pythion, 다양한 언어에서 효율적인 인터페이스 수행  그리고 이진수 버전과 사람이 읽을 수 있는 글 형태.
 이러한 모든 것들은 Caffe에서 모델링에대한 확장성과 유연성에 기여한다. 
