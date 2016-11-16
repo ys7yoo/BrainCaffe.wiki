@@ -1,2 +1,10 @@
 * Forward and Backward
-Forward와 backward 과정들은 망의 필수적인 연산이다.
+정방향과 역방향과정들은 망의 필수적인 연산이다.
+[[http://caffe.berkeleyvision.org/tutorial/fig/forward_backward.png]]   
+
+Simple Logistic Regression classifier을 한번 고려해보자.
+정방향과정은 추론을 위한 입력을 받은 출력을 계산한다. 정방향에서 Caffe는 모델에 의하여 표현되는 "함수"를 계산하여 각각의 계층의 연산을 구성한다. 이런 과정은 bottom부터 top으로 간다.
+[[http://caffe.berkeleyvision.org/tutorial/fig/forward.jpg]]   
+The data xx is passed through an inner product layer for g(x)g(x) then through a softmax for h(g(x))h(g(x)) and softmax loss to give fW(x)fW(x).
+
+The backward pass computes the gradient given the loss for learning. In backward Caffe reverse-composes the gradient of each layer to compute the gradient of the whole model by automatic differentiation. This is back-propagation. This pass goes from top to bottom.
