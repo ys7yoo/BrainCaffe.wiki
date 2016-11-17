@@ -17,10 +17,11 @@ Caffe는 Deep Learning Framework로 이 입문서는 deep learning의 원리, �
 1.	[[https://github.com/ys7yoo/BrainCaffe/wiki/Caffe-Tutorial-:-1.Blobs,-Layers,-and-Nets-(Kor)][Nets, layers, Bolbs]] : ‘Caffe’ 모델의 분석
 2.	[[https://github.com/ys7yoo/BrainCaffe/wiki/Caffe-Tutorial-:-2.Forward-and-Backward-(kor)][Forward / Backward]] : 계층화로 구성된 모델의 필수적인 연산
 3.	[[https://github.com/ys7yoo/BrainCaffe/wiki/Caffe-Tutorial-:-3.Loss-(Kor)][Loss]] : 학습되어야할 업무를 손실로 정의한다.
-4.	Layer Catalogue : 계층이 모델링과 컴퓨테이션의 기본단위로서 ‘caffe’ 카탈로그는 최신모델에 대한 계층을 포함한다.
-5.	Interfaces : 명령 라인, Python, Matlab Caffe를 사용한다.
-6.	Data : 모델 입력에 대하여 어떻게 caffe화를 할 것인가
-7.	Caffeinated Convolution : 어떻게 카페가 컨볼루션을 계산할까 (심화내용)
+4.	Solver : Solver는 모델 최적화와 동일하다.
+5.	Layer Catalogue : 계층이 모델링과 컴퓨테이션의 기본단위로서 ‘caffe’ 카탈로그는 최신모델에 대한 계층을 포함한다.
+6.	Interfaces : 명령 라인, Python, Matlab Caffe를 사용한다.
+7.	Data : 모델 입력에 대하여 어떻게 caffe화를 할 것인가
+8.	Caffeinated Convolution : 어떻게 카페가 컨볼루션을 계산할까 (심화내용)
 
 ** 심층학습 (Deeper Learning)
 우리가 다루는 튜토리얼을 수행하는 심층학습에 대하여 도움이 되는 온라인에 공개된 참고사항이 있다. 
