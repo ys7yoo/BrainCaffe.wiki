@@ -1,4 +1,4 @@
-# 해결사 ([[http://caffe.berkeleyvision.org/tutorial/solver.html][Solver]])
+# 해결사 [Solver](http://caffe.berkeleyvision.org/tutorial/solver.html)
 해결사(solver)는 손실을 향상시키려는 시도를 하는 파라미터 업데이트를 형성하기위해 네트워크의 정방향 추측과 역방향 그래디언트를 조직함에 의해 모델 최적화를 조절한다. 학습의 필수 사항들은 최적화를 감독하고 파라미터 업데이트를 생성하기위한 해결사와 손실과 그래디언트를 산출하기위한 망 사이로 나뉘어진다.   
  Caffe의 해결사는 다음과 같다.
 * Stochastic Gradient Descent ( type : "SGD" )
