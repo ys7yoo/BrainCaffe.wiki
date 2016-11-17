@@ -1,4 +1,4 @@
-* Forward and Backward
+* 정방향과 역방향 ([[http://caffe.berkeleyvision.org/tutorial/forward_backward.html][Forward and Backward]])
  정방향과 역방향과정들은 망의 필수적인 연산이다.
 [[http://caffe.berkeleyvision.org/tutorial/fig/forward_backward.png]]   
 
