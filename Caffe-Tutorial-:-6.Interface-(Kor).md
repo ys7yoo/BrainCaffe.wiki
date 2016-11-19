@@ -27,3 +27,6 @@ Testing : "caffe test"는 테스트 단꼐에서 그들을 가동시킴에 의�
 # 모델 구조 "lenet_train_test.prototxt"에서 정의된 것처럼 유효성 세트상에 훈련된 LeNet model가 점수 매겨진다.
 caffe test -model examples/mnist/lenet_train_test.prototxt -weights examples/mnist/lenet_iter_10000.caffemodel -gpu 0 -iterations 100
 ```
+
+
+# It didn't saved. it is in progress
