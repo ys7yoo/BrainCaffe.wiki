@@ -293,7 +293,7 @@ BNLL (binomial normal log likelihood) 계층은 각 입력 원소 x에 대하여
  * 요구 사항
  * batch_size, channels, height, width: 메모리로 부터 읽어오는 입력 량의 사이즈를 명시한다.
 
-메모리 데이터 계층은 복사 없이 메모리로부터 직접 데이터를 읽어온다. 이를 사용하기 위해 (C++ 기반) "MemoryDataLayer::Reset"이나 (Python 기반)"Net.set_input_arrays"를 불러와야만 한다. (4D 행 우선 배열로써) 연속적 데이터의 소스를 명시하기위함이며 이는 한번에 집단 크기의 덩어리를 읽는다.
+메모리 데이터 계층은 복사 없이 메모리로부터 직접 데이터를 읽어온다. 이를 사용하기 위해 (C++ 기반) "MemoryDataLayer::Reset"이나 (Python 기반)"Net.set_input_arrays"를 불러와야만 한다. (4D 행 우선 배열로써) 연속적 데이터의 소스를 명시하기위함이며 이는 한번에 일회 처리량 크기의 덩어리를 읽는다.
 ### HDF5 Input
 * Layer type: HDF5Data
 * Parameters
@@ -311,7 +311,7 @@ HDF5 출력 계층은 이 섹션에서 다른 계층의 반대되는 함수를 �
 * Parameters
  * 요구 사항
  * source: 각 이미지 파일 이름과 라벨을 주는 라인과 함께, 텍스트 파일의 이름
- * batch_size: 함께 묶을 이미지의 수
+ * batch_size: 일괄처리할 이미지의 수
  * 추가 옵션
  * rand_skip
  * shuffle [default false]
