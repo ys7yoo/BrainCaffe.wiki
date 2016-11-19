@@ -12,7 +12,7 @@ layer {
 }
 ```
    
-SoftmaxWithLoss 함수에서 top blob는 전체 최소 집단에 대하여 예측된 라벨들 pred와 실제 라벨들인 label로부터 평균 손실을 계산하는 스칼라 (빈 모양)이다.
+SoftmaxWithLoss 함수에서 top blob는 전체 최소 일회 처리량에 대하여 예측된 라벨들 pred와 실제 라벨들인 label로부터 평균 손실을 계산하는 스칼라 (빈 모양)이다.
 ** 손실 가중치 (Loss Weight)
 SoftmaxWithLoss 계층을 사용해서 입력을 분류하는것과 유클리디안손실(EuclideanLoss) 계층을 사용해서 입력을 재구성하는 양쪽 모두를 하는 네트워크 같은 손실을 생산하는 다중 계층으로 이루어진 네트워크에 대하여 손실 가중치는 그들의 상대적 중요도를 명시해줄 수 있다.   
 
