@@ -276,7 +276,190 @@ BNLL (binomial normal log likelihood) 계층은 각 입력 원소 x에 대하여
 
 
 ## 4. 데이터 계층 (Data Layer)
+데이터는 데이터 계층을 통하여 Caffe에 들어간다. : 데이터들은 망의 bottom쪽에 놓여있다. 데이터는 효율적인 데이터베이스 (LevelDB or LMDB), 직접적으로는 메모리부터, 하지만 효율성이 중효하지 않다면 일반 이미지 구성형태나 HDF5의 디스크상의 파일들오부터 온다.
+일반 입력 처리 (반전, 랜덤 크롭핑, 크기조정, 평균 뺄셈 같은것) 는 "TransformationParameters"로 명시함에 의해 사용가능하다.
+### 데이터베이스 (Database)
+* Layer type: Data
+* Parameters
+ * 요구사항
+ * source: 데이터 베이스를 담고있는 디렉토리의 이름
+ * batch_size: 한번에 처리할 입력의 갯수
+ * 추가 옵션
+ * rand_skip: 시작할 때 입력의 다음의 갯수를 스킵한다. ; 동시에 존재하지 않는 SGD (asynchronous sgd)에 대하여 유용함 
+ * backend [default LEVELDB]: LEVELDB 와 LMDB 중 어느 것을 사용할지 고른다.
+### In-Memory
+* Layer type: MemoryData
+* Parameters
+ * 요구 사항
+ * batch_size, channels, height, width: 메모리로 부터 읽어오는 입력 량의 사이즈를 명시한다.
 
-Data enters Caffe through data layers: they lie at the bottom of nets. Data can come from efficient databases (LevelDB or LMDB), directly from memory, or, when efficiency is not critical, from files on disk in HDF5 or common image formats.
+메모리 데이터 계층은 복사 없이 메모리로부터 직접 데이터를 읽어온다. 이를 사용하기 위해 (C++ 기반) "MemoryDataLayer::Reset"이나 (Python 기반)"Net.set_input_arrays"를 불러와야만 한다. (4D 행 우선 배열로써) 연속적 데이터의 소스를 명시하기위함이며 이는 한번에 집단 크기의 덩어리를 읽는다.
+### HDF5 Input
+* Layer type: HDF5Data
+* Parameters
+ * 요구 사항
+ * source: 읽어올 파일의 이름
+ * batch_size
+### HDF5 Output
+* Layer type: HDF5Output
+* Parameters
+ * 요구 사항
+ * file_name: 기록 할 위치의 파일 이름
+HDF5 출력 계층은 이 섹션에서 다른 계층의 반대되는 함수를 수행하는데 이는 디스크에 입력 blob를 작성한다.
+### Images
+* Layer type: ImageData
+* Parameters
+ * 요구 사항
+ * source: 각 이미지 파일 이름과 라벨을 주는 라인과 함께, 텍스트 파일의 이름
+ * batch_size: 함께 묶을 이미지의 수
+ * 추가 옵션
+ * rand_skip
+ * shuffle [default false]
+ * new_height, new_width: 제공 된다면 이 사이즈에 모든 이미지를 재설정하라.
+### Windows
+* WindowData
+### Dummy
+* "DummyData"는 개발과 디버깅을 위한것이다. "DummyDataParameter"을 보라.
+## 5. 일반 계층 (Common Layers)
+### 내부 생산 (Inner Product)
+* ayer type: InnerProduct
+* CPU implementation: ./src/caffe/layers/inner_product_layer.cpp
+* CUDA GPU implementation: ./src/caffe/layers/inner_product_layer.cu
+* Parameters (InnerProductParameter inner_product_param)
+ * 요구 사항
+ * num_output (c_o): 필터의 수
+ * 강력한 권고사항
+ * weight_filler [default type: 'constant' value: 0]
+ * 추가 옵션
+ * bias_filler [default type: 'constant' value: 0]
+ * bias_term [default true]: 필터 출력에 추가적 편향의 세트를 적용하고 학습할지 명시한다.
+* Input
+ * n * c_i * h_i * w_i
+* Output
+ * n * c_o * 1 * 1
+* Sample
+```
+layer {
+  name: "fc8"
+  type: "InnerProduct"
+  # 가중치에대한 학습율과 감소 제곱
+  param { lr_mult: 1 decay_mult: 1 }
+  # 편향치에 대한 학습율과 감소 제곱
+  param { lr_mult: 2 decay_mult: 0 }
+  inner_product_param {
+    num_output: 1000
+    weight_filler {
+      type: "gaussian"
+      std: 0.01
+    }
+    bias_filler {
+      type: "constant"
+      value: 0
+    }
+  }
+  bottom: "fc7"
+  top: "fc8"
+}
+```
+"InnerProduct" 계층은 (완전 연결 계층으로써 보통 언급됨) 샘플 벡터로써 입력을 다루고 (1로 blob의 높이와 너비를 설정하면서)단일 벡터의 형태에서 출력을 생산한다.
+### 분열 (Splitting)
+"Split" 계층은 다중 출력 blob에 입력 blob을 나누는 도구 계층이다. 이는 blob가 다중 출력 계층으로 적용됬을 때 사용된다.
+### 편율, 타원율 (Flattening)
+"Flatten" 계층은 n * (c*h*w)모양의 간단한 백터 출력에 n * c * h * w 모양의 입력을 납작하게 만드는 도구 계층이다.
+## 재구성 (Reshape)
+* Layer type: Reshape
+* Implementation: ./src/caffe/layers/reshape_layer.cpp
+* Parameters (ReshapeParameter reshape_param)
+ * 추가 옵션: (아래 자세한 설명을 참고)
+ * shape
+* 입력
+ * 임의적인 차원들로 이루어진 단일 blob
+* 출력
+ * "reshape_param"로써 명시된, 수정된 차원들로 이루어진 같은 blob reshape_param
+* Sample
+```
+  layer {
+    name: "reshape"
+    type: "Reshape"
+    bottom: "input"
+    top: "output"
+    reshape_param {
+      shape {
+        dim: 0  # bottom 계층의 각각 차원을 복사한다.
+        dim: 2
+        dim: 3
+        dim: -1 # 다른 차원으로 부터 추론한다.
+      }
+    }
+  }
+```
+"Reshape" 계층은 데이터의 변화 없이 입역의 차원을 변화시키는데 사용된다. 타원율 계층 (Flatten layer)처럼, 차원만 바뀐다. 과정중에 어떤 데이터도 복사되지 않는다.
+출력 차원은 "ReshapeParam"proto에 의해 명시된다. 출력 blob 차원에 해당하게 설정하면서 양수는 바로 사용된다. 추가로, 두 개의 특별한 값은 어떤 목표 차원 값에 대하여 받아들인다 : 
 
-Common input preprocessing (mean subtraction, scaling, random cropping, and mirroring) is available by specifying TransformationParameters.
+* 0 은 "bottom 계층의 각각 차원을 복사한다."를 의미한다. 즉, 첫 차원에서 bottom이 2를 가지고 있으면, 첫번째 목표 차원으로써 "dim:0"을 주면서, top 또한 이의 첫번째 계층으로써 2를 가진다. 
+* -1 “다른 차원으로 부터 추론한다.”를 뜻한다. 이 행동은 MATLAB의 재구성에 대하여 numpy's나 []에서 -1에 대한 것과 비슷하다. : 이 차원은 bottom 계층에서와 같이 전체 원소 카운트를 계산한다. 대부분의 것에서 -1은 재구성 작동으로 사용될 수 있다.
+
+다른 예로써 "reshape_param { shape { dim: 0 dim: -1 } }"를 명시하는 것은 타원율 계층에서 처럼 정확히 같은 방법으로 행동하는 계층을 생성한다.
+### 연속 (Concatenation)
+* Layer type: Concat
+* CPU implementation: ./src/caffe/layers/concat_layer.cpp
+* CUDA GPU implementation: ./src/caffe/layers/concat_layer.cu
+* Parameters (ConcatParameter concat_param)
+ * 추가사항
+ * axis [default 1]: 0은 num에 따른 연속, 1은 channel에 따른 연속.
+* Input
+ * n_i * c_i * h * w for each input blob i from 1 to K.
+* Output
+ * if axis = 0: (n_1 + n_2 + ... + n_K) * c_1 * h * w, and all input c_i should be the same.
+ * if axis = 1: n_1 * (c_1 + c_2 + ... + c_K) * h * w, and all input n_i should be the same.
+* Sample
+```
+layer {
+  name: "concat"
+  bottom: "in1"
+  bottom: "in2"
+  top: "out"
+  type: "Concat"
+  concat_param {
+    axis: 1
+  }
+}
+```
+"Concat" 계층은 단일 출력 blob에 다중 입력 blob를 연속시키는 도구 계층이다.
+### 슬라이싱 (Slicing)
+"Slice"계층은 주어진 슬라이스 지표에 따라서 (현재 num 이나 channel 만) 주어진 차원을 따라 다중 출력 계층에 입력 계층을 썰어주는 도구 계층이다.
+
+* Sample
+```
+layer {
+  name: "slicer_label"
+  type: "Slice"
+  bottom: "label"
+  ## Example of label with a shape N x 3 x 1 x 1
+  top: "label1"
+  top: "label2"
+  top: "label3"
+  slice_param {
+    axis: 1
+    slice_point: 1
+    slice_point: 2
+  }
+}
+```
+"axis"는 목표축을 나타낸다. ; "slice_point"는 선택된 차원에서 지표를 나타낸다. (지표들의 수는 top blob의 마이너스 1의 수와 동등해야만한다.)
+### Elementwise Operations
+
+Eltwise
+
+### Argmax
+
+ArgMax
+
+### Softmax
+
+Softmax
+
+### Mean-Variance Normalization
+
+MVN
+
