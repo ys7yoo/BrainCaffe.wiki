@@ -3,5 +3,6 @@
 
 좀 더 자세한 사항은 Yangqing의 [카페에서의 컨볼루션 : 메모](https://github.com/Yangqing/caffe/wiki/Convolution-in-Caffe:-a-memo).를 읽어보아라.
 
-한번 이것이 되면, 이 같은 감소는 단독적으로 conv의 맥락에서 탐색된다.
+한번 이것이 되면, 이 같은 감소는 단독적으로 conv의 맥락에서 탐색된다.    
+
 nets by K. Chellapilla, S. Puri, P. Simard, et al. High performance convolutional neural networks for document processing. In Tenth International Workshop on Frontiers in Handwriting Recognition, 2006.
