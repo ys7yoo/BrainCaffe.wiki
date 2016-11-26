@@ -7,6 +7,12 @@ The caffe tutorial translation for korean is Now AVAILABLE
 
 Go to [Caffe Tutorial (Kor)](https://github.com/ys7yoo/BrainCaffe/wiki/An-Introduce-to-Caffe-Tutorial-(Kor))
 
+
+## Learn how to use Caffe from examples
+
+Follow this tutorial: [Training LeNet on MNIST with Caffe](http://caffe.berkeleyvision.org/gathered/examples/mnist.html)
+
+
 ## Analysis of [Pose-v2]
 The Analysis of [Pose-v2]'s prototxts will starts soon. it will be attached on
 wiki too for good example of Caffe Coding.
