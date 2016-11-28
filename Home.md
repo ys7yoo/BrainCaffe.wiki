@@ -3,14 +3,17 @@
 BrainCaffe-wiki provide basic information to support your project!      
 
 ## Caffe Tutorial - ver.Kor
-The caffe tutorial translation for korean is Now AVAILABLE    
+The Caffe tutorial translation for korean is Now AVAILABLE.    
 
 Go to [Caffe Tutorial (Kor)](https://github.com/ys7yoo/BrainCaffe/wiki/An-Introduce-to-Caffe-Tutorial-(Kor))
 
 
 ## Learn how to use Caffe from examples
 
-Follow this tutorial: [Training LeNet on MNIST with Caffe](http://caffe.berkeleyvision.org/gathered/examples/mnist.html)
+Follow this tutorial: [Training LeNet on MNIST with Caffe](http://caffe.berkeleyvision.org/gathered/examples/mnist.html)     
+
+The Caffe Tutorial : [Training LeNet on MNIST with Caffe](https://github.com/ys7yoo/BrainCaffe/wiki/Caffe-Tutorial-:-Training-LeNet-on-MNIST-with-Caffe-(Kor)) translation for Korean is NOW AVAILABLE.
+* RECOMMENDED : it is better to finish up Caffe Tutorial that is provided above, before learn this chapter
 
 
 ## Analysis of [Pose-v2]
