@@ -17,7 +17,7 @@ cd $CAFFE_ROOT
 
 LeNet의 구성은 ImageNet안에 것들과 같은 더 큰 모델들에서 여전히 사용되고 있는 CNN의 정수(핵심요소)를 포함하고 있다. 일반적으로, Pooling 계층에 의한 convolution 계층과 다른 Pooling계층에 의한 convolution 계층, 기존의 다중계층 인지(conventional multilayer perceptrons)와 유사한 이 둘과 모두 연결된 계층으로 구성되어 있다. 우리는 $CAFFE_ROOT/examples/mnist/lenet_train_test.prototxt에 계층들을 정의해왔다.
 ## 3.MNIST 네트워크 정의 (Define the MNIST Network)
-이 단원에서는 MNIST 수기의 숫자 분류화를 위한 LeNet 모델을 명시하는 lenet_train_test.prototxt 모델 정의를 설명한다. 당신이 [Google Protobuf](https://developers.google.com/protocol-buffers/docs/overview)와 친근하고 Caffe에 의해 사용되는 protobuf 정의를 읽었다고 가정할 것이며 이는 $CAFFE_ROOT/src/caffe/proto/caffe.proto에서 찾아볼 수 있다.     
+이 단원에서는 MNIST 손으로 쓴 숫자 분류화를 위한 LeNet 모델을 명시하는 lenet_train_test.prototxt 모델 정의를 설명한다. 당신이 [Google Protobuf](https://developers.google.com/protocol-buffers/docs/overview)와 친근하고 Caffe에 의해 사용되는 protobuf 정의를 읽었다고 가정할 것이며 이는 $CAFFE_ROOT/src/caffe/proto/caffe.proto에서 찾아볼 수 있다.     
 특히, protobuf를 caffe::NetParameter (혹은 파이썬에서, caffe.proto.caffe_pb2.NetParameter)로 작성할 것이다. 다음과 같이 주어진 네트워크 이름으로 시작할 것이다.
 ```
 name: "LeNet"
@@ -65,7 +65,7 @@ layer {
 }
 ```
 이 계층은 data blob(데이터 계층에 의해 생성된 것이다)를 받고, conv1 계층을 생산한다. 컨볼루션의 커널 크기 5를 가지고 stride 1로 수행되는 20개의 채널 출력들을 생산한다.     
-필터는 가중치와 편향의 값을 임의적으로 초기화하는 것을 허락한다. 가중치 필터에 대하여, 우리는 입럭과 출력 뉴런들에 수에 기반한 초기화의 크기를 자동적으로 결정하는 xavier 알고리즘 사용할 것이다. 편향 필터에 대하여, 우리는 간단히 0값으로 채우는 디폴트로 상수로써 초기화할 것이다.     
+필터는 가중치와 편향의 값을 임의적으로 초기화하는 것을 허락한다. 가중치 필러(filler)에 대하여, 우리는 입럭과 출력 뉴런들에 수에 기반한 초기화의 크기를 자동적으로 결정하는 xavier 알고리즘 사용할 것이다. 편향 필러(filler)에 대하여, 우리는 간단히 0값으로 채우는 디폴트로 상수로써 초기화할 것이다.     
 lr_mults는 계층의 학습가능한 파라미터를 위하여 학습율을 조정하는 장치이다. 이 경우에선, 우리는 작동시간동안 해결사에 의해 주어지는 학습율과 비슷하게 가는 가중치 학습율을 설정하고, 주어지는 것보다 두배 큰 편향 학습율(이는 보통 더 나은 수렴율을 보인다)을 설정할 것이다.     
 ### Pooling 계층 작성하기 (Writing the Pooling Layer)
 휴, Pooling 계층은 실제로 정의하기 매우 쉽다 :
