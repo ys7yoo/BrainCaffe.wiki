@@ -12,7 +12,7 @@ Go to [Caffe Tutorial (Kor)](https://github.com/ys7yoo/BrainCaffe/wiki/An-Introd
 
 Follow this tutorial: [Training LeNet on MNIST with Caffe](http://caffe.berkeleyvision.org/gathered/examples/mnist.html)     
 
-The Caffe Tutorial : [Training LeNet on MNIST with Caffe](https://github.com/ys7yoo/BrainCaffe/wiki/Caffe-Tutorial-:-Training-LeNet-on-MNIST-with-Caffe-(Kor)) translation for Korean is NOW AVAILABLE.
+The Caffe Tutorial : [Training LeNet on MNIST with Caffe (Kor)](https://github.com/ys7yoo/BrainCaffe/wiki/Caffe-Tutorial-:-Training-LeNet-on-MNIST-with-Caffe-(Kor)) translation for Korean is NOW AVAILABLE.
 * RECOMMENDED : it is better to finish up Caffe Tutorial that is provided above, before learn this chapter
 
 
