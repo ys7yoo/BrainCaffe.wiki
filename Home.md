@@ -9,13 +9,13 @@ Go to [Caffe Tutorial (Kor)](https://github.com/ys7yoo/BrainCaffe/wiki/An-Introd
 
 ## Caffe Examples - ver.Kor
 All of below examples also provided translation for Korean. link for original ones are on translated title beside
-* 1.ImageNet Tutorial : [Brewing ImageNet](https://github.com/ys7yoo/BrainCaffe/wiki/Caffe-Example-:-1.Brewing-ImageNet-(Kor))
+* 1.ImageNet Tutorial : [Brewing ImageNet (Kor)](https://github.com/ys7yoo/BrainCaffe/wiki/Caffe-Example-:-1.Brewing-ImageNet-(Kor))
 
   Train and test "CaffeNet" on ImageNet data.
 * 2.LeNet MNIST Tutorial : [Training LeNet on MNIST with Caffe (Kor)](https://github.com/ys7yoo/BrainCaffe/wiki/Caffe-Example-:-2.Training-LeNet-on-MNIST-with-Caffe-(Kor)) 
 
   Train and test "LeNet" on the MNIST handwritten digit data.
-* 3.CIFAR-10 tutorial : [Alex’s CIFAR-10 tutorial, Caffe style](https://github.com/ys7yoo/BrainCaffe/wiki/Caffe-Example-:-3.Alex%E2%80%99s-CIFAR-10-tutorial,-Caffe-style-(Kor))
+* 3.CIFAR-10 tutorial : [Alex’s CIFAR-10 tutorial, Caffe style (Kor)](https://github.com/ys7yoo/BrainCaffe/wiki/Caffe-Example-:-3.Alex%E2%80%99s-CIFAR-10-tutorial,-Caffe-style-(Kor))
 
  Train and test Caffe on CIFAR-10 data.
 
