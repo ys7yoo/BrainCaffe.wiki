@@ -7,13 +7,18 @@ The Caffe tutorial translation for korean is Now AVAILABLE.
 
 Go to [Caffe Tutorial (Kor)](https://github.com/ys7yoo/BrainCaffe/wiki/An-Introduce-to-Caffe-Tutorial-(Kor))
 
+## Caffe Examples - ver.Kor
+All of below examples also provided translation for Korean. link for original ones are on translated title beside
+* 1.ImageNet Tutorial : [Brewing ImageNet](https://github.com/ys7yoo/BrainCaffe/wiki/Brewing-ImageNet-(Kor))
 
-## Learn how to use Caffe from examples
+  Train and test "CaffeNet" on ImageNet data.
+* 2.LeNet MNIST Tutorial : [Training LeNet on MNIST with Caffe (Kor)](https://github.com/ys7yoo/BrainCaffe/wiki/Caffe-Tutorial-:-Training-LeNet-on-MNIST-with-Caffe-(Kor)) 
 
-Follow this tutorial: [Training LeNet on MNIST with Caffe](http://caffe.berkeleyvision.org/gathered/examples/mnist.html)     
+  Train and test "LeNet" on the MNIST handwritten digit data.
 
-The Caffe Tutorial : [Training LeNet on MNIST with Caffe (Kor)](https://github.com/ys7yoo/BrainCaffe/wiki/Caffe-Tutorial-:-Training-LeNet-on-MNIST-with-Caffe-(Kor)) translation for Korean is NOW AVAILABLE.
-* RECOMMENDED : it is better to finish up Caffe Tutorial that is provided above, before learn this chapter
+
+
+* * RECOMMENDED : it is better to finish up Caffe Tutorial that is provided above, before learn this chapter
 
 
 ## Analysis of [Pose-v2]
