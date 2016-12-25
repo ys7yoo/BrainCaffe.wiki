@@ -69,7 +69,7 @@ K40 머신상에서는, 매 20회 반복마다 (K20머신상에서는 36초가 �
 ./build/tools/caffe train --solver=models/bvlc_reference_caffenet/solver.prototxt --snapshot=models/bvlc_reference_caffenet/caffenet_train_iter_10000.solverstate
 ```
 스크립트에서 caffenet_train_iter_10000.solverstate는 정확한 해결사 상태를 복구하는 모든 필수적인 정보를 저장하는 해결사 상태 스냅샷이다.
-## 단어 분리(Parting Words)
+## 작별인사(Parting Words)
 당신이 이 레시피를 좋아하기를 희망한다! 네트워크의 구조를 바꾸면서 그리고/혹은 새로운 데이터와 업무를 보내려는 네트워크내의 다양한 파라미터들을 잘 조율하면서, ILSVRC 2012 challenge이래로 많은 연구자들은 더욱 진전했다. 간단히 적은 다양한 prototxt 파일들에의해 Caffe가 당신을 다양한 네트워크 선택을 좀 더 쉽게 탐색하도록 하여라. - 흥미롭지 않아?
 
 그리고 당신이 네트워크를 막 훈련시켰기 때문에, [classifying ImageNet](http://nbviewer.jupyter.org/github/BVLC/caffe/blob/master/examples/00-classification.ipynb)에 대한 Python 인터페이스로는 어떻게 사용하는지 확인해보라
