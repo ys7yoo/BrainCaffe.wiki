@@ -15,10 +15,10 @@ All of below examples also provided translation for Korean. link for original on
 * 2.LeNet MNIST Tutorial : [Training LeNet on MNIST with Caffe (Kor)](https://github.com/ys7yoo/BrainCaffe/wiki/Caffe-Example-:-2.Training-LeNet-on-MNIST-with-Caffe-(Kor)) 
 
   Train and test "LeNet" on the MNIST handwritten digit data.
+* 3.CIFAR-10 tutorial : [Alex’s CIFAR-10 tutorial, Caffe style](https://github.com/ys7yoo/BrainCaffe/wiki/Caffe-Example-:-3.Alex%E2%80%99s-CIFAR-10-tutorial,-Caffe-style-(Kor))
 
+ Train and test Caffe on CIFAR-10 data.
 
-
-* * RECOMMENDED : it is better to finish up Caffe Tutorial that is provided above, before learn this chapter
 
 
 ## Analysis of [Pose-v2]
