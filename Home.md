@@ -18,7 +18,9 @@ All of below examples also provided translation for Korean. link for original on
 * 3.CIFAR-10 tutorial : [Alex’s CIFAR-10 tutorial, Caffe style (Kor)](https://github.com/ys7yoo/BrainCaffe/wiki/Caffe-Example-:-3.Alex%E2%80%99s-CIFAR-10-tutorial,-Caffe-style-(Kor))
 
  Train and test Caffe on CIFAR-10 data.
+* 4.Fine-tuning for style recognition : [Fine-tuning CaffeNet for Style Recognition on “Flickr Style” Data](https://github.com/ys7yoo/BrainCaffe/wiki/Caffe-Example-:-4.Fine-tuning-CaffeNet-for-Style-Recognition-on-%E2%80%9CFlickr-Style%E2%80%9D-Data-(Kor))
 
+  Fine-tune the ImageNet-trained CaffeNet on the "Flickr Style" dataset.
 
 
 ## Analysis of [Pose-v2]
