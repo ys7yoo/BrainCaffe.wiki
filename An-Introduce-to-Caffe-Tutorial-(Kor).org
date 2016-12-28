@@ -34,3 +34,4 @@ Caffe 튜토리얼로부터 실제 기반과 프레임워크를 알게된다면,
 이러한 최근 학문적 튜토리얼은 기계학습과 영상분야의 연구자들을 위한 심층학습에 대해 언급한다.
 코드와 회로상에서 신경망에 대한 해석으로, Andrej Karpathy (Stanford)에 의해 작성된 
 [[http://karpathy.github.io/neuralnets/][프로그래머의 전망으로부터 이해하는 신경망들]]를 확인해라.
+****** [[https://github.com/ys7yoo/BrainCaffe/wiki][위키로 돌아가기]]
