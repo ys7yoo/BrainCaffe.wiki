@@ -248,3 +248,5 @@ solver_mode: CPU
 
 ### 고정 단계에서 어떻게 학습율을 줄일 수 있나요? (How to reduce the learning rate at fixed steps?)
 lenet_multistep_solver.prototxt을 보아라.
+
+###### [위키로 돌아가기](https://github.com/ys7yoo/BrainCaffe/wiki)
