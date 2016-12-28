@@ -21,7 +21,18 @@ All of below examples also provided translation for Korean. link for original on
 * 4.Fine-tuning for style recognition : [Fine-tuning CaffeNet for Style Recognition on “Flickr Style” Data](https://github.com/ys7yoo/BrainCaffe/wiki/Caffe-Example-:-4.Fine-tuning-CaffeNet-for-Style-Recognition-on-%E2%80%9CFlickr-Style%E2%80%9D-Data-(Kor))
 
   Fine-tune the ImageNet-trained CaffeNet on the "Flickr Style" dataset.
+* 5.Feature extraction with Caffe C++ code : [Extracting Features](https://github.com/ys7yoo/BrainCaffe/wiki/Caffe-Example-:-5.Extracting-Features-(Kor))
 
+  Extract CaffeNet / AlexNet features using the Caffe utility.
+* 6.CaffeNet C++ Classification example : [Classifying ImageNet: using the C++ API](https://github.com/ys7yoo/BrainCaffe/wiki/Caffe-Example-:-6.Classifying-ImageNet:-using-the-C---API-(Kor))
+
+  A simple example performing image classification using the low-level C++ API.
+* 7.Web demo : [Web Demo](https://github.com/ys7yoo/BrainCaffe/wiki/Caffe-Example-:-7.Web-Demo-(Kor))
+
+  Image classification demo running as a Flask web server.
+* 8.Siamese Network Tutorial : [Siamese Network Training with Caffe](https://github.com/ys7yoo/BrainCaffe/wiki/Caffe-Example-:-8.Siamese-Network-Training-with-Caffe-(Kor))
+
+  Train and test a siamese network on MNIST data.
 
 ## Analysis of [Pose-v2]
 The Analysis of [Pose-v2]'s prototxts will starts soon. it will be attached on
