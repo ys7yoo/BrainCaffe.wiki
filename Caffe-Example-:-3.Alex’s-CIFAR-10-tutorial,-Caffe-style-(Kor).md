@@ -74,3 +74,6 @@ CPU와 GPU 학습 속도를 비교하기위해, 모든 cifar*solver.prototxt속 
 solver_mode: CPU
 ```
 그리고 당신은 CPU 훈련을 사용할 것이다.
+
+
+###### [위키로 돌아가기](https://github.com/ys7yoo/BrainCaffe/wiki)
