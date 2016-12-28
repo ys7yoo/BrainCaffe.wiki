@@ -133,3 +133,6 @@ I0828 22:29:49.409044 12919 solver.cpp:302]     Test net output #0: accuracy = 0
 우리는 39%의 최종 정확도를 가진 모든 80K 이미지에 대하여 학습된 모델을 제공한다. 간단히 ./scripts/download_model_binary.py models/finetune_flickr_style를 실행시켜서 이를 얻을 수 있다.
 ## 라이센스(license)
 여기서 유통하는 플리커 스타일의 데이터 세트는 오직 이미지를 URL에서만 얻을수있다. 몇몇의 이미지는 아마 저작권이 있을지 모른다. 연구/비상업적 사용에 대한 카테고리 인식 모델 학습은 이 데이터에 대한 사용을 용인해주지만, 결과는 상업적 목적으로는 사용될 수 없다.
+
+
+###### [위키로 돌아가기](https://github.com/ys7yoo/BrainCaffe/wiki)
