@@ -2,7 +2,7 @@
 
 이번 튜토리얼에서는, 우리는 C++ 도구를 포함하여 사전에 학습된 모델을 사용한 특징추출을 할 것이다. 우리는 [필터 시각화 예시](http://nbviewer.jupyter.org/github/BVLC/caffe/blob/master/examples/00-classification.ipynb)에서의 예시처럼, 이번 업무를 위해 파이썬 인터페이스를 사용하는것을 추천한다.
 
-[Caffe 설치](http://caffe.berkeleyvision.org/installation.html)에 대한 구현을 따하하고, Caffe root directory에서 scripts/download_model_binary.py models/bvlc_reference_caffene를 실행하라. 만약 아래의 툴에대한 자세한 정보들이 필요하다면, 그들의 소스 코드에대해 상담하기를 바라며 이는 추가적 정보가 보통 제공된다.
+[Caffe 설치](http://caffe.berkeleyvision.org/installation.html)에 대한 구현을 따라하고, Caffe root directory에서 scripts/download_model_binary.py models/bvlc_reference_caffene를 실행하라. 만약 아래의 툴에대한 자세한 정보들이 필요하다면, 그들의 소스 코드에대해 상담하기를 바라며 이는 추가적 정보가 보통 제공된다.
 
 ## 실행할 데이터 고르기 (Select data to run on)
 우린 무언가를 저장해둘 임시 폴더를 만들것이다.
