@@ -7,7 +7,7 @@
 * Gists에 모델 정보를 공유하기위한 중심 위키 페이지 
 
 ## 어디서 학습된 모델을 얻는가 (Where to get trained models)
-일단, 우리는 제한을 받지않고 박스사용에서 벗어난 BVLC에 보냈다. 자세한사항은 [BVLC 모델 라이센스](주소주소)을 보라 이런 것을의 각각의 것들은 아래에서 명시된 scripts/download_model_binary.py <dirname> where <dirname>를 실행시켜서 다운로드 할수있다.
+일단, 우리는 제한을 받지않고 박스사용에서 벗어난 BVLC에 보냈다. 자세한사항은 [BVLC 모델 라이센스](https://github.com/ys7yoo/BrainCaffe/wiki/Caffe-Documentation-:-Caffe-Model-Zoo-(Kor)#bvlc-%EB%AA%A8%EB%8D%B8-%EB%9D%BC%EC%9D%B4%EC%84%BC%EC%8A%A4-bvlc-model-license)을 보라 이런 것을의 각각의 것들은 아래에서 명시된 scripts/download_model_binary.py <dirname> where <dirname>를 실행시켜서 다운로드 할수있다.
 * models/bvlc_reference_caffenet의 BVLC 참조 CaffeNet
 
  알렉스망(AlexNet)은 2012년 NIPS에서 크리쳅스키와 그의 동료들이 만든 [심층 컨볼루션 신경 네트워크를 사용하는 이미지망 분류화](http://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks)에서 묘사된 버젼으로부터의 사소한 차이점을 사용해 ILSVRC 2012을 학습시켰다. (Trained by Jeff Donahue @jeffdonahue)
