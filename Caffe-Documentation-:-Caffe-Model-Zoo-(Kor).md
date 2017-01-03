@@ -1,4 +1,4 @@
-# Caffe 모델 Zoo (Caffe Model Zoo)
+# Caffe 모델 Zoo [(Caffe Model Zoo)](http://caffe.berkeleyvision.org/model_zoo.html)
 많은 연구자들과 공학자들은 모든 종류의 구조와 데이터를 사용해서 다양 업무에 대한 Caffe 모델들을 제작해왔다. 이러한 모델들은 단순 회귀부터 큰 크기의 시각 분류, 이미지 유사도에 대한 샴 네트워크, 연설과 로봇공학응용까지의 문제 범위에 적용하고 학습했다.
 
 이러한 모델을 공유하는데 도움을 주기위해, 우리는 모델 Zoo 프레임 워크를 소개하고자한다.
