@@ -1,5 +1,5 @@
 # 이미지망 집중학습[(Brewing ImageNet)](http://caffe.berkeleyvision.org/gathered/examples/imagenet.html)
-이 가이드는 당신이 소유한 데이터에 대한 당신만의 모델을 학습할 준비가 되었다는하에 진행한다. 만약 이미지망으로 학습된 네트워크(ImageNet-trained network)를 원한다면, 학습이 많은 에너지를 취하는데 우리는 지구온난화를 싫어하기때문에, 우리는 CaffeNet 모델을 [model zoo](http://caffe.berkeleyvision.org/model_zoo.html)에서 아래와같이 서술된것으로써 학습시켰다.
+이 가이드는 당신이 소유한 데이터에 대한 당신만의 모델을 학습할 준비가 되었다는하에 진행한다. 만약 이미지망으로 학습된 네트워크(ImageNet-trained network)를 원한다면, 학습이 많은 에너지를 취하는데 우리는 지구온난화를 싫어하기때문에, 우리는 CaffeNet 모델을 [model zoo](https://github.com/ys7yoo/BrainCaffe/wiki/Caffe-Documentation-:-Caffe-Model-Zoo-(Kor))에서 아래와같이 서술된것으로써 학습시켰다.
 ## 데이터준비(Data Preparation)
 이 가이드는 모든 과정을 명시하고 모든 명령어가 Caffe root directory에서 실행된다는 가정한다.
 “ImageNet”에의해 우리가 여기 ILSVRC12 challenge를 말하지만, 약간의 디스크 공간과, 더 적은 학습시간으로 당신은 쉽게 ImageNet의 전체 또한 학습시킬수 있다.
