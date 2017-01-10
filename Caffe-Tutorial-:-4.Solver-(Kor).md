@@ -242,9 +242,7 @@ snapshot: 5000
 # 모델 가중치와 해결사 상태를 스냅샷으로 찍어놓은 것에 대한 파일 경로 접미사
 # 이는 'Caffe' 도구가 동작하는 것과 관련있으며 해결사 정의 파일과는 무관하다.
 snapshot_prefix: "/path/to/model"
-# Snapshot the diff along with the weights. This can help debugging training
-# but takes more storage.
-snapshot_diff: false
+# 가중치에따라 diff를 스냅샷으로 찍으며 이는 학습의 디버깅에 도움을 주지만 저장용량이 증가한다.
 # 최종 스냅샷은 이 플래그가 false라고 설정하지 않는한 학습의 끝에 저장될 것이다. 디폴트값은는 true다.
 snapshot_after_train: true
 ```
