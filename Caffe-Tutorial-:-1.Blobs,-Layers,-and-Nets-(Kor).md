@@ -153,4 +153,4 @@ Caffe는 다음과 같은 강점에 대하여 [Google Protocol Buffer](https://g
 
 
 
-###### [튜토리얼 메뉴로 돌아가기](https://github.com/ys7yoo/BrainCaffe/wiki/An-Introduce-to-Caffe-Tutorial-(Kor))
+###### [튜토리얼 메뉴로 돌아가기](https://github.com/ys7yoo/BrainCaffe/wiki/Caffe-Documentation-:-Caffe-Tutorial-(Kor))
