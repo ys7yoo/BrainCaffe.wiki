@@ -259,3 +259,4 @@ im_data = single(im_data); % convert to single precision
 #### 망과 해결사 초기화
 모든 해결사와 당신이 만든 항상 작동하는 망들을 초기화하기 위해서는 caffe.reset_all()을 호출할 수 있다.
 
+###### [튜토리얼 메뉴로 돌아가기](https://github.com/ys7yoo/BrainCaffe/wiki/Caffe-Documentation-:-Caffe-Tutorial-(Kor))
