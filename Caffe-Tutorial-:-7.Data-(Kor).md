@@ -62,3 +62,4 @@ Multiple Inputs : 망은 어떤 수 그리고 형태의 다중 입력을 지닌�
 각 Data의 타입에 대한 Caffe 이해를 더 다가가기 위해 [데이터계층](https://github.com/ys7yoo/BrainCaffe/wiki/Caffe-Tutorial-:-5.Layer-Catalogue-(Kor)#4-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EA%B3%84%EC%B8%B5-data-layer) 의 계층 카탈로그을 보라.
 ## 입력 배치 (Deployment Input)
 상황에 다른 연산을 위해 망 배치는 입력 필드에 의해 이들의 입력을 정의한다. : 이러한 망들은 그러고나서 온라인이나 상호적인 연산을 위해 데이터의 직접 등록을 받아들인다
+###### [튜토리얼 메뉴로 돌아가기](https://github.com/ys7yoo/BrainCaffe/wiki/Caffe-Documentation-:-Caffe-Tutorial-(Kor))
