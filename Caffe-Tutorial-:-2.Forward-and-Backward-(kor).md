@@ -20,4 +20,4 @@ Simple Logistic Regression classifier을 한번 고려해보자.
 해결사는 결과와 손실을 산출하는 정방향을 처음에 호출하고, 다음에는 모델의 그래디언트를 만드는 역방향을 호출하고, 손실을 최소화하는 시도를 하는 가중치 업데이트로 그래디언트를 포함시키는 과정을 통하여 모델을 최적화한다. 해결사와 망, 그리고 계층 사이의 노동분담은 Caffe 모듈식을 유지해주고 개발의 개방성을 유지해주고 있다.      
 Caffe의 계층 타입의 정방향과 역방향 과정의 자세한 사항에 대하여 [계층 목록](https://github.com/ys7yoo/BrainCaffe/wiki/Caffe-Tutorial-:-5.Layer-Catalogue-(Kor))에 대하여 언급해보자.
 
-###### [튜토리얼 메뉴로 돌아가기](https://github.com/ys7yoo/BrainCaffe/wiki/An-Introduce-to-Caffe-Tutorial-(Kor))
+###### [튜토리얼 메뉴로 돌아가기](https://github.com/ys7yoo/BrainCaffe/wiki/Caffe-Documentation-:-Caffe-Tutorial-(Kor))
