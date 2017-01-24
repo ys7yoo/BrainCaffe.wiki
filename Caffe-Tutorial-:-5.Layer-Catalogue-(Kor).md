@@ -1,11 +1,38 @@
 # 계층 ([Layers](http://caffe.berkeleyvision.org/tutorial/layers.html))
-Caffe 모델을 생성하기 위해, Protocol Buffer Definition file (prototext)에서 모델의 설계를 정의해야할 필요가 있다.
-Caffe 계층들과 그들의 파라미터는 [caffe.proto](https://github.com/BVLC/caffe/blob/master/src/caffe/proto/caffe.proto)에 프로젝트를 위한 protocol buffer definitions에 정의되어 있다.
+Caffe 모델을 생성하기 위해, Protocol Buffer Definition file (prototxt)에서 모델의 설계를 정의해야할 필요가 있다.
+Caffe 계층들과 파라미터는 [caffe.proto](https://github.com/BVLC/caffe/blob/master/src/caffe/proto/caffe.proto)속 프로젝트에 대하여 protocol buffer definitions(prototxt)에 정의되어 있다.
+## 1. 데이터 계층 (Data Layer)
+데이터는 데이터 계틍을 통하여 Caffe로 들어간다: 이들은 망의 최하위에 놓여있다. 데이터는 효율적인 데이터 베이스(LevelDB 혹은 LMDB)에서 불러오며, 혹은 효율성이 별로 중대한 사항이 아니라면, HDF5내의 디스크 상 파일이나 일반 이미지 형태로 메모리로부터 바로 불러와 사용한다.
 
-## 1. 시각 계층 (Vision Layers)
+일반 입력 처리(평균연산, 스케일링, 무작위 크롭핑, 미러링)은 계층들중 일부를 사용해 TransformationParameters를 명시해줌으로써 사용이 가능하다. 편중치, 스케일, 그리고 크롭 레이어는 TransformationParameter를 사용할 수 없다면 입력을 변형하는데있어 도움을 줄 것이다.
+
+* 계층:
+
+ * [이미지 데이터(Image Data)](https://github.com/ys7yoo/BrainCaffe/wiki/Caffe-Tutorial-:-5.Layer-Catalogue-(Kor)-%5B5-1-1%5D) - 정제되지 않은 날 것의 데이터를 읽는다.
+ * [데이터베이스(Database)](https://github.com/ys7yoo/BrainCaffe/wiki/Caffe-Tutorial-:-5.Layer-Catalogue-(Kor)-%5B5.1.2%5D) - (LEVELDB 혹은 LMDB)에서 데이터를 받아 읽는다.
+ * [HDF5입력(HDF5 Input)](https://github.com/ys7yoo/BrainCaffe/wiki/Caffe-Tutorial-:-5.Layer-Catalogue-(Kor)-%5B5.1.3%5D) - read HDF5데이터를 읽고 임시 차원의 데이터를 허용한다.
+ * [HDF5 출력(HDF5 Output)](https://github.com/ys7yoo/BrainCaffe/wiki/Caffe-Tutorial-:-5.Layer-Catalogue-(Kor)-%5B5.1.4%5D) - HDF5형태로 데이터를 기록한다.
+ * [입력(Input)](https://github.com/ys7yoo/BrainCaffe/wiki/Caffe-Tutorial-:-5.Layer-Catalogue-(Kor)-%5B5.1.5%5D) - 효율적으로 사용되어진  네트워들에 대하여 전형적으로 사용이 되어진다.
+ * 윈도우 데이터(Window Data) - 윈도우 데이터 파일을 읽어온다.
+ * 메모리 데이터(Memory Data) - 메모리로부터 바로 데이터를 불러온다.
+ * 쓰래기 데이터(Dummy Data) - 정적 데이터나 디버깅을 위한 것.
+
+파이썬 계층은 사용자정의 데이터 계층을 생성하는데 효과적일 수도 있다.
+
+
+
+#------------------------- W I P ------------------------
+#------------------------- W I P ------------------------
+#------------------------- W I P ------------------------
+#------------------------- W I P ------------------------
+#------------------------- W I P ------------------------
+
+
+
+## 2. 시각 계층 (Vision Layers)
 * Header : ./include/caffe/vision_layers.hpp   
 
-시각 계층들은 보통 입력으로써 이미지를 취하고 출력으로써 다른 이미지를 생산한다. 현실세계에서 전형적인 "이미지"는 아마 흑백 이미지로써 단일 색 채널 (c=1) 이나, RGB (red, green, blue) 이미지로써 세개의 색 채널 (c = 3)을 가진다. 하지만 이 글 맥락에서, 이미지의 특성을 구별하는 것은 이미지의 공간적 구조이다. : 보통 이미지는 약간의 사소하지 않은 높이 h>1 그리고 너비 w>1를 가진다. 이러한 2D 기하학 구조는 자연스럽게 그자체를 입력을 어떻게 처리할지에 대한 확실한 결정을 내린다. 실제로 대부분의 시각 계층들은 출력의 지역과 일치하는 것을 생산하기 위해 입력의 몇몇 지역에 특정한 작용을 적용시킴에 의해 활동한다. 반대로, 다른 계층들은 (몇몇의 예외를 포함해) 입력의 공간적 구조를 무시한다. 이는 효율적으로 chw 차원에 "하나의 큰 벡터" 로써 그것을 다루기 때문이다.
+시각 계층들은 보통 입력으로 이미지를 받아들여서 출력으로 다른 이미지를 생산한다. 현실세계에서 전형적인 "이미지"는 아마 흑백 이미지로써 단일 색 채널 (c=1) 이나, RGB (red, green, blue) 이미지로써 세개의 색 채널 (c = 3)을 가진다. 하지만 이 글 맥락에서, 이미지의 특성을 구별하는 것은 이미지의 공간적 구조이다. : 보통 이미지는 약간의 사소하지 않은 높이 h>1 그리고 너비 w>1를 가진다. 이러한 2D 기하학 구조는 자연스럽게 그자체를 입력을 어떻게 처리할지에 대한 확실한 결정을 내린다. 실제로 대부분의 시각 계층들은 출력의 지역과 일치하는 것을 생산하기 위해 입력의 몇몇 지역에 특정한 작용을 적용시킴에 의해 활동한다. 반대로, 다른 계층들은 (몇몇의 예외를 포함해) 입력의 공간적 구조를 무시한다. 이는 효율적으로 chw 차원에 "하나의 큰 벡터" 로써 그것을 다루기 때문이다.
 
 ### Convolution
 * Layer type: Convolution
@@ -100,7 +127,7 @@ layer {
 ### im2col
 Im2col이란 아마 자세히 알아야 할 필요가 필요가 없는 이미지에서 열로 (image to column) 전환을 조력자이다. 행렬 속에 모든 패치를 펼침으로써 행렬 곱셈을 하는 Caffe의 원조 컨볼루션에서 사용했다.
 
-## 2. 손실 계층 (Loss Layers)
+## 3. 손실 계층 (Loss Layers)
 손실은 최소화해야하는 비용을 등록함과 목료로 삼아야하는 출력을 비교함에의해 손실을 학습으로 대려간다. 손실 그자체는 정방향과정에 의해 계산되어 지고 손실에서의 그래디언트 w.r.t.는 역방향과정에 의해 계산되어진다.
 
 ### 소프트맥스 (Softmax)
@@ -164,7 +191,7 @@ layer {
 정확도는 목표에 대하여 출력의 정확도로써 점수를 낸다. - 이것은 실제로 손실이 아니라 역방향과정이 없는 것이다.
 
 
-## 3. 활성화 / 뉴런 계층 (Activation / Neuron Layers)
+## 4. 활성화 / 뉴런 계층 (Activation / Neuron Layers)
 일반적으로 활성화 / 뉴런 계층은 하나의 bottom blob를 취해서 같은 사이즈의 하나의 top blob를 생성하는 원소에 관한 작동기이다.  아래의 계층들에서, 우리는 입력과 출력의 사이즈가 동일하기 때문에 무시할 것이다.
 * Input
  * n * c * h * w
@@ -275,18 +302,6 @@ layer {
 BNLL (binomial normal log likelihood) 계층은 각 입력 원소 x에 대하여 log(1 + exp(x))로서 출력은 연산한다.
 
 
-## 4. 데이터 계층 (Data Layer)
-데이터는 데이터 계층을 통하여 Caffe에 들어간다. : 데이터들은 망의 bottom쪽에 놓여있다. 데이터는 효율적인 데이터베이스 (LevelDB or LMDB), 직접적으로는 메모리부터, 하지만 효율성이 중효하지 않다면 일반 이미지 구성형태나 HDF5의 디스크상의 파일들오부터 온다.
-일반 입력 처리 (반전, 랜덤 크롭핑, 크기조정, 평균 뺄셈 같은것) 는 "TransformationParameters"로 명시함에 의해 사용가능하다.
-### 데이터베이스 (Database)
-* Layer type: Data
-* Parameters
- * 요구사항
- * source: 데이터 베이스를 담고있는 디렉토리의 이름
- * batch_size: 한번에 처리할 입력의 갯수
- * 추가 옵션
- * rand_skip: 시작할 때 입력의 다음의 갯수를 스킵한다. ; 동시에 존재하지 않는 SGD (asynchronous sgd)에 대하여 유용함 
- * backend [default LEVELDB]: LEVELDB 와 LMDB 중 어느 것을 사용할지 고른다.
 ### In-Memory
 * Layer type: MemoryData
 * Parameters
@@ -294,32 +309,9 @@ BNLL (binomial normal log likelihood) 계층은 각 입력 원소 x에 대하여
  * batch_size, channels, height, width: 메모리로 부터 읽어오는 입력 량의 사이즈를 명시한다.
 
 메모리 데이터 계층은 복사 없이 메모리로부터 직접 데이터를 읽어온다. 이를 사용하기 위해 (C++ 기반) "MemoryDataLayer::Reset"이나 (Python 기반)"Net.set_input_arrays"를 불러와야만 한다. (4D 행 우선 배열로써) 연속적 데이터의 소스를 명시하기위함이며 이는 한번에 일회 처리량 크기의 덩어리를 읽는다.
-### HDF5 Input
-* Layer type: HDF5Data
-* Parameters
- * 요구 사항
- * source: 읽어올 파일의 이름
- * batch_size
-### HDF5 Output
-* Layer type: HDF5Output
-* Parameters
- * 요구 사항
- * file_name: 기록 할 위치의 파일 이름
-HDF5 출력 계층은 이 섹션에서 다른 계층의 반대되는 함수를 수행하는데 이는 디스크에 입력 blob를 작성한다.
-### Images
-* Layer type: ImageData
-* Parameters
- * 요구 사항
- * source: 각 이미지 파일 이름과 라벨을 주는 라인과 함께, 텍스트 파일의 이름
- * batch_size: 일괄처리할 이미지의 수
- * 추가 옵션
- * rand_skip
- * shuffle [default false]
- * new_height, new_width: 제공 된다면 이 사이즈에 모든 이미지를 재설정하라.
-### Windows
-* WindowData
-### Dummy
-* "DummyData"는 개발과 디버깅을 위한것이다. "DummyDataParameter"을 보라.
+
+
+
 ## 5. 일반 계층 (Common Layers)
 ### 내부 생산 (Inner Product)
 * ayer type: InnerProduct
