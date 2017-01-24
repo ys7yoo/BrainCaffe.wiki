@@ -6,3 +6,5 @@
 한번 이것이 되면, 이 같은 감소는 단독적으로 conv의 맥락에서 탐색된다.    
 
 nets by K. Chellapilla, S. Puri, P. Simard, et al. High performance convolutional neural networks for document processing. In Tenth International Workshop on Frontiers in Handwriting Recognition, 2006.
+
+###### [튜토리얼 메뉴로 돌아가기](https://github.com/ys7yoo/BrainCaffe/wiki/Caffe-Documentation-:-Caffe-Tutorial-(Kor))
