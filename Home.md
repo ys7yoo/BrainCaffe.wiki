@@ -3,7 +3,7 @@
 BrainCaffe-wiki provide basic information to support your project!      
 
 ## Caffe Documentation - ver.Kor
-* 1.Tutorial Documentation : [Caffe Tutorial (Kor)](https://github.com/ys7yoo/BrainCaffe/wiki/An-Introduce-to-Caffe-Tutorial-(Kor))
+* 1.Tutorial Documentation : [Caffe Tutorial (Kor)](https://github.com/ys7yoo/BrainCaffe/wiki/Caffe-Documentation-:-Caffe-Tutorial-(Kor))
 
   Practical guide and framework reference.
 * 2.Model Zoo : [Caffe Model Zoo (Kor)](https://github.com/ys7yoo/BrainCaffe/wiki/Caffe-Documentation-:-Caffe-Model-Zoo-(Kor))
